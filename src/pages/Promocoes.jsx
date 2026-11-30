@@ -20,16 +20,16 @@ const formatarTextoDiscord = (texto) => {
   return texto.split('\n').map((linha, i) => {
     // Traduz os Títulos Grandes do Discord (#, ##, ###)
     if (linha.startsWith('# ')) {
-      return <h1 key={i} className="text-2xl font-black text-white mt-4 mb-2">{formatBold(linha.slice(2))}</h1>;
+      return <h1 key={i} className="text-2xl font-black text-white mt-4 mb-2 break-words">{formatBold(linha.slice(2))}</h1>;
     }
     if (linha.startsWith('## ')) {
-      return <h2 key={i} className="text-xl font-bold text-white mt-3 mb-2">{formatBold(linha.slice(3))}</h2>;
+      return <h2 key={i} className="text-xl font-bold text-white mt-3 mb-2 break-words">{formatBold(linha.slice(3))}</h2>;
     }
     if (linha.startsWith('### ')) {
-      return <h3 key={i} className="text-lg font-bold text-white mt-2 mb-1">{formatBold(linha.slice(4))}</h3>;
+      return <h3 key={i} className="text-lg font-bold text-white mt-2 mb-1 break-words">{formatBold(linha.slice(4))}</h3>;
     }
     // Parágrafos normais (min-h-[1.5rem] preserva linhas em branco perfeitamente)
-    return <p key={i} className="min-h-[1.5rem] text-gray-300 leading-relaxed">{formatBold(linha)}</p>;
+    return <p key={i} className="min-h-[1.5rem] text-gray-300 leading-relaxed break-words">{formatBold(linha)}</p>;
   });
 };
 
@@ -62,8 +62,8 @@ export default function Promocoes({ skins }) {
   return (
     // max-w-7xl deixa a tela mais larga para acomodar os 3 cards
     <div className="max-w-7xl mx-auto p-4 space-y-6">
-      <div className="text-center mt-8 mb-12">
-        <h2 className="text-3xl font-black text-cyan-400 italic">PROMOÇÕES ATIVAS</h2>
+      <div className="text-center mt-4 sm:mt-8 mb-8 sm:mb-12">
+        <h2 className="text-2xl sm:text-3xl font-black text-cyan-400 italic">PROMOÇÕES ATIVAS</h2>
         <p className="text-gray-400 mt-2 text-sm">Acompanhe os nossos sorteios e novidades exclusivas do Discord.</p>
       </div>
       {carregandoPromocoes ? (
@@ -89,7 +89,7 @@ export default function Promocoes({ skins }) {
               }}
               // Estilo da Box: flex-col e min-h-[450px] forçam ela a ser vertical e alongada
               // O ternário (promo.ativa) define se ela brilha ou se fica opaca (opacity-50) e sem cor (grayscale)
-              className={`group flex flex-col bg-[#132032] border rounded-xl shadow-2xl p-6 transition-all hover:-translate-y-1 cursor-pointer min-h-[450px] ${
+              className={`group flex flex-col bg-[#132032] border rounded-xl shadow-2xl p-4 sm:p-6 transition-all md:hover:-translate-y-1 cursor-pointer min-h-[320px] sm:min-h-[450px] ${
                 promo.ativa 
                   ? 'border-[#1e324c] hover:border-cyan-500/50 hover:shadow-cyan-500/20' 
                   : 'border-red-900/30 opacity-60 hover:opacity-90 grayscale-[40%] hover:grayscale-0'

@@ -26,6 +26,9 @@ export default function App() {
   const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
+
+    window.scrollTo(0, 0);
+
     dispararEventoGA('page_view', {
       page_title: currentView.toUpperCase(),
       page_location: window.location.href,

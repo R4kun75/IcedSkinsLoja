@@ -139,18 +139,18 @@ export default function Admin({ skins, banners, setCurrentView, fetchDados }) {
   };
 
   return (
-    <div className="max-w-7xl mx-auto p-8 text-white">
+    <div className="max-w-7xl mx-auto p-4 sm:p-8 text-white">
       
       {/* 1. SEU CABEÇALHO (Intacto) */}
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-black text-cyan-400 flex items-center italic"><Lock className="mr-3" /> PAINEL ADMINISTRATIVO</h1>
+      <div className="flex flex-wrap gap-3 justify-between items-center mb-6">
+        <h1 className="text-xl sm:text-3xl font-black text-cyan-400 flex items-center italic"><Lock className="mr-3" /> PAINEL ADMINISTRATIVO</h1>
         <button onClick={async () => { await supabase.auth.signOut(); setCurrentView('home'); }} className="flex items-center text-red-500 font-bold hover:bg-red-500/10 px-5 py-2 rounded-lg border border-red-500/30 transition-colors">
           <LogOut className="mr-2 w-5 h-5"/> ENCERRAR SESSÃO
         </button>
       </div>
 
       {/* 2. MENU DE ABAS (NOVO) */}
-      <div className="flex gap-4 mb-10 border-b border-[#1e324c] pb-2">
+      <div className="flex gap-2 sm:gap-4 mb-6 sm:mb-10 border-b border-[#1e324c] pb-2 overflow-x-auto whitespace-nowrap">
         <button 
           onClick={() => setAbaAtiva('skins')} 
           className={`pb-2 px-4 font-bold text-sm transition-all ${
@@ -300,7 +300,7 @@ export default function Admin({ skins, banners, setCurrentView, fetchDados }) {
 
           </div>
 
-          <div className="lg:col-span-2 bg-[#132032] border border-[#1e324c] rounded-xl p-8 shadow-2xl overflow-x-auto">
+          <div className="lg:col-span-2 bg-[#132032] border border-[#1e324c] rounded-xl p-4 sm:p-8 shadow-2xl overflow-x-auto">
             <table className="w-full text-left">
               <thead>
                 <tr className="text-gray-500 text-xs uppercase border-b border-[#1e324c] tracking-widest font-black">

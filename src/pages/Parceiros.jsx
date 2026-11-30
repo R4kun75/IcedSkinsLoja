@@ -25,8 +25,8 @@ export default function Parceiros() {
     <div className="max-w-7xl mx-auto p-4 space-y-6">
       
       {/* Título da Seção */}
-      <div className="text-center mt-8 mb-12">
-        <h2 className="text-3xl font-black text-cyan-400 italic">NOSSOS PARCEIROS</h2>
+      <div className="text-center mt-4 sm:mt-8 mb-8 sm:mb-12">
+        <h2 className="text-2xl sm:text-3xl font-black text-cyan-400 italic">NOSSOS PARCEIROS</h2>
         <p className="text-gray-400 mt-2 text-sm">Criadores de conteúdo e projetos que apoiam a loja.</p>
       </div>
 
@@ -43,7 +43,7 @@ export default function Parceiros() {
             
             // Define o "corpo" do Card (para ser reutilizado com ou sem link)
             const CardContent = (
-              <div className="flex flex-row items-center gap-4 bg-gradient-to-r from-[#0A3F74] to-[#080038] border border-[#1e324c] rounded-xl p-5 shadow-2xl transition-all hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-cyan-500/20 group h-full">
+              <div className="flex flex-row items-center gap-4 bg-gradient-to-r from-[#0A3F74] to-[#080038] border border-[#1e324c] rounded-xl p-4 sm:p-5 shadow-2xl transition-all md:hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-cyan-500/20 group h-full">
                 
                 {/* Imagem do Parceiro (Formato quadrado/arredondado na esquerda) */}
                 <div className="flex-shrink-0">

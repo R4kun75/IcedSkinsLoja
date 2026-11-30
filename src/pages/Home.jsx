@@ -1,9 +1,21 @@
-import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, ChevronLeftCircle, ChevronRightCircle } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { ChevronLeft, ChevronRight, ChevronLeftCircle, ChevronRightCircle, SlidersHorizontal, ChevronDown } from 'lucide-react';
 import SkinCard from '../components/SkinCard';
 
 export default function Home({ skins, banners, searchTerm }) {
   const [currentBanner, setCurrentBanner] = useState(0);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  // Swipe no celular: arrastar o banner para o lado troca de slide
+  const touchStartX = useRef(null);
+  const handleTouchStart = (e) => { touchStartX.current = e.touches[0].clientX; };
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null || !banners || banners.length <= 1) return;
+    const delta = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 50) return;
+    setCurrentBanner(p => delta < 0 ? (p + 1) % banners.length : (p - 1 + banners.length) % banners.length);
+  };
   const [selectedCategory, setSelectedCategory] = useState("TODAS");
   const [sortBy, setSortBy] = useState("recentes");
   
@@ -89,13 +101,18 @@ export default function Home({ skins, banners, searchTerm }) {
   const minPercent = (priceMin / 10000) * 100;
   const maxPercent = (priceMax / 10000) * 100;
 
+  // Quantidade de filtros ativos (mostrada no botão de filtros do celular)
+  const activeFilters = selectedWears.length + (priceMin > 0 ? 1 : 0) + (priceMax < 10000 ? 1 : 0) + (sortBy !== 'recentes' ? 1 : 0);
+
   return (
     <main>
       {/* CARROSSEL */}
-      <div className="w-full h-[320px] bg-[#070b12] relative group overflow-hidden">
+      <div onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} className="w-full max-w-[1920px] mx-auto bg-[#070b12] relative group overflow-hidden">
         {banners.length > 0 ? (
           <>
-            <img src={banners[currentBanner]} className="w-full h-full object-cover opacity-90 transition-opacity duration-700" onError={(e) => e.target.src = FALLBACK_IMAGE} alt="Banner" />
+            <a href="https://discord.gg/WmGKnd7pe9" target="_blank" rel="noopener noreferrer" className="block">
+              <img src={banners[currentBanner]} width="1200" height="300" className="block w-full h-auto opacity-90 transition-opacity duration-700" onError={(e) => e.target.src = FALLBACK_IMAGE} alt="Banner" />
+            </a>
             <button onClick={() => setCurrentBanner(p => (p - 1 + banners.length) % banners.length)} className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity text-white hover:bg-cyan-500 hover:text-black"><ChevronLeft/></button>
             <button onClick={() => setCurrentBanner(p => (p + 1) % banners.length)} className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity text-white hover:bg-cyan-500 hover:text-black"><ChevronRight/></button>
             <div className="absolute bottom-4 flex w-full justify-center space-x-2 z-10">
@@ -105,16 +122,31 @@ export default function Home({ skins, banners, searchTerm }) {
             </div>
           </>
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-gray-600 font-bold italic">Nenhum banner ativo.</div>
+          <div className="w-full h-[320px] flex items-center justify-center text-gray-600 font-bold italic">Nenhum banner ativo.</div>
         )}
       </div>
 
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 py-8">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 py-4 sm:py-8">
         
-        <div className="flex flex-col lg:flex-row gap-8">
+        <div className="flex flex-col lg:flex-row gap-4 lg:gap-8">
           
           {/* BARRA LATERAL (SIDEBAR) */}
-          <aside className="w-full lg:w-64 flex-shrink-0 space-y-4">
+          {/* Botão para abrir/fechar os filtros (só no celular/tablet) */}
+          <button
+            type="button"
+            onClick={() => setFiltersOpen(o => !o)}
+            aria-expanded={filtersOpen}
+            className="lg:hidden w-full flex items-center justify-between bg-[#132032] border border-[#1e324c] rounded-xl px-4 py-3 text-gray-300 font-bold text-sm uppercase tracking-wider"
+          >
+            <span className="flex items-center gap-2">
+              <SlidersHorizontal className="w-5 h-5 text-cyan-400" />
+              Filtros e ordenação
+              {activeFilters > 0 && <span className="bg-cyan-500 text-black text-xs font-black rounded-full px-2 py-0.5">{activeFilters}</span>}
+            </span>
+            <ChevronDown className={`w-5 h-5 transition-transform ${filtersOpen ? 'rotate-180' : ''}`} />
+          </button>
+
+          <aside className={`${filtersOpen ? 'block' : 'hidden'} lg:block w-full lg:w-64 flex-shrink-0 space-y-4`}>
             
             {/* Filtro: Preço (Agora no topo) */}
             <div className="bg-[#132032] border border-[#1e324c] p-5 rounded-xl shadow-xl">
@@ -168,14 +200,14 @@ export default function Home({ skins, banners, searchTerm }) {
                   type="number" 
                   value={priceMin} 
                   onChange={e => setPriceMin(Number(e.target.value))} 
-                  className="w-full bg-black/40 border border-[#1e324c] p-2 rounded text-sm text-white outline-none focus:border-cyan-400 text-center" 
+                  className="w-full bg-black/40 border border-[#1e324c] p-2 rounded text-base sm:text-sm text-white outline-none focus:border-cyan-400 text-center" 
                 />
                 <span className="text-gray-500">-</span>
                 <input 
                   type="number" 
                   value={priceMax} 
                   onChange={e => setPriceMax(Number(e.target.value))} 
-                  className="w-full bg-black/40 border border-[#1e324c] p-2 rounded text-sm text-white outline-none focus:border-cyan-400 text-center" 
+                  className="w-full bg-black/40 border border-[#1e324c] p-2 rounded text-base sm:text-sm text-white outline-none focus:border-cyan-400 text-center" 
                 />
               </div>
             </div>
@@ -227,7 +259,7 @@ export default function Home({ skins, banners, searchTerm }) {
                 <button 
                   key={cat} 
                   onClick={() => setSelectedCategory(cat)}
-                  className={`flex-1 px-4 py-2 rounded transition-colors uppercase tracking-widest text-sm font-bold mx-1 ${selectedCategory === cat ? 'bg-cyan-500 text-black' : 'text-gray-300 hover:text-cyan-400'}`}
+                  className={`flex-1 shrink-0 px-3 sm:px-4 py-2 rounded transition-colors uppercase tracking-wider sm:tracking-widest text-xs sm:text-sm font-bold mx-1 ${selectedCategory === cat ? 'bg-cyan-500 text-black' : 'text-gray-300 hover:text-cyan-400'}`}
                 >
                   {cat}
                 </button>
@@ -239,7 +271,7 @@ export default function Home({ skins, banners, searchTerm }) {
             )}
 
             {/* Grid de Skins */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3 sm:gap-6">
               {currentSkins.map(skin => <SkinCard key={skin.id} skin={skin} />)}
             </div>
             

@@ -3,8 +3,8 @@ import { ShieldCheck, Truck, Headphones, Lock } from 'lucide-react';
 
 export default function Footer({ isAdmin, setCurrentView }) {
   return (
-    <footer className="bg-[#070b12] border-t border-[#1a2b44] pt-16 pb-8 px-6 text-gray-400 text-sm">
-      <div className="max-w-7xl mx-auto">
+    <footer className="bg-[#070b12] border-t border-[#1a2b44] pt-16 pb-8 text-gray-400 text-sm">
+      <div className="max-w-[1600px] mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-16">
           
           <div className="col-span-1 md:col-span-2">
