@@ -32,7 +32,6 @@ export default function Home({ skins, banners, searchTerm }) {
   const CATEGORIES = ["TODAS", "FACAS", "LUVAS", "PISTOLAS", "SMGS", "RIFLES", "SNIPERS", "ESCOPETAS", "ESPECIAIS"];
   
   const SORT_OPTIONS = [
-    { id: 'recentes', label: 'Mais Recentes' },
     { id: 'menor_preco', label: 'Menor Preço' },
     { id: 'maior_preco', label: 'Maior Preço' },
     { id: 'menor_float', label: 'Menor Float' }
